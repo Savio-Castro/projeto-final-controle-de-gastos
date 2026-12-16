@@ -64,6 +64,21 @@ do
     else if(opcao == 2)
     {
         Console.WriteLine("Escolheu 2 - Listar");
+
+        if (carteira.Lancamentos.Count == 0)
+        {
+            Console.WriteLine("Nenhum Lançamento criado ainda.");
+        }
+        else
+        {
+            Console.WriteLine("=== Lançamento(s) Cadastrado(s) ===");
+
+            foreach (Lancamento item in carteira.Lancamentos)
+            {
+                Console.WriteLine($"Descricao: {item.Descricao} | Valor: {item.Valor:F2} | Data: {item.Data:dd/MM/yyyy} | Categoria: {item.Categoria} | Tipo: {item.Tipo}");
+            }
+        }
+        
     }
     else if(opcao == 3)
     {
@@ -86,3 +101,6 @@ do
         Console.WriteLine("Opção inválida.");
     }
 } while (opcao != 0);
+
+
+
