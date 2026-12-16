@@ -15,6 +15,51 @@ do
     else if(opcao == 1)
     {
         Console.WriteLine("Escolheu 1 - Novo lançamento");
+
+        //Campo Descrição
+        Console.WriteLine("Digite uma descrição: ");
+        string descricao = Console.ReadLine()!;
+
+        //Campo Valor
+        double  valor;
+        bool valorValido;
+
+        do
+        {
+            Console.WriteLine("Digite o valor (R$, maior que 0): ");
+            valorValido = double.TryParse(Console.ReadLine(), out valor) && valor > 0;
+        } while (!valorValido);
+
+        //Campo Data
+        DateTime data;
+
+        Console.Write("Digite uma Data válida(dd/MM/yyyy): ");
+        while(!DateTime.TryParse(Console.ReadLine(), out data))
+        {
+            Console.WriteLine("Data inválida! Digite de novo (ex: 15/12/2026)");
+        }
+
+        Console.WriteLine($"Data válida: {data.ToString("dd/MM/yyyy")}");
+
+        // Campo Categoria
+        Console.WriteLine("Digite uma categoria: ");
+        string categoria = Console.ReadLine()!;
+
+        // Campo Tipo
+        Console.WriteLine("Digite um tipo: ");
+        string tipo = Console.ReadLine()!;
+
+        var lancamento = new Lancamento
+        {
+            Descricao = descricao,
+            Valor = valor,
+            Data = data,
+            Categoria = categoria,
+            Tipo = tipo,
+        };
+
+        carteira.Lancamentos.Add(lancamento);
+        Console.WriteLine("Lançamento cadastrado! ");
     } 
     else if(opcao == 2)
     {

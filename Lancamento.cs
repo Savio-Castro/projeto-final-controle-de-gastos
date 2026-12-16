@@ -1,3 +1,4 @@
+
 class Lancamento
 {
     public string Descricao {get; set; } = "";
@@ -6,3 +7,4 @@ class Lancamento
     public string Categoria {get; set;} = "";
     public string Tipo {get; set;} = "";
 }
+
