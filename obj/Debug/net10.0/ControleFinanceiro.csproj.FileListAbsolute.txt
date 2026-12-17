@@ -1,0 +1,15 @@
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\bin\Debug\net10.0\ControleFinanceiro.exe
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\bin\Debug\net10.0\ControleFinanceiro.deps.json
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\bin\Debug\net10.0\ControleFinanceiro.runtimeconfig.json
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\bin\Debug\net10.0\ControleFinanceiro.dll
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\bin\Debug\net10.0\ControleFinanceiro.pdb
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.AssemblyInfoInputs.cache
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.AssemblyInfo.cs
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.csproj.CoreCompileInputs.cache
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.sourcelink.json
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.dll
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\refint\ControleFinanceiro.dll
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.pdb
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ControleFinanceiro.genruntimeconfig.cache
+C:\Users\savio\OneDrive\Área de Trabalho\projeto-final-controle-de-gastos\obj\Debug\net10.0\ref\ControleFinanceiro.dll

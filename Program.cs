@@ -1,4 +1,5 @@
 ﻿var carteira = new Carteira();
+var categorias = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
 int opcao;
 
 do
@@ -41,23 +42,21 @@ do
 
         Console.WriteLine($"Data válida: {data.ToString("dd/MM/yyyy")}");
 
-        // Campo Categoria
-        var categoria = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
-
+       // Campo Categoria
         int escolha = 0;
         bool valido = false;
 
         while (!valido)
         {
-            for (int i = 0; i < categoria.Count; i++)
+            for (int i = 0; i < categorias.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {categoria[i]}");
+                Console.WriteLine($"{i + 1}. {categorias[i]}");
             }
 
             Console.Write("Selecione uma categoria: ");
             string entrada = Console.ReadLine() ?? "";
 
-            if (int.TryParse(entrada, out escolha) && escolha >= 1 && escolha <= categoria.Count)
+            if (int.TryParse(entrada, out escolha) && escolha >= 1 && escolha <= categorias.Count)
             {
                 valido = true;
             }
@@ -67,10 +66,8 @@ do
             }
         }
 
-        string categoriaSelecionada = categoria[escolha - 1];
+        string categoriaSelecionada = categorias[escolha - 1];
         Console.WriteLine($"Você escolheu: {categoriaSelecionada}");
-
-
         // Campo Tipo
         Console.WriteLine("Digite um tipo: ");
         string tipo = Console.ReadLine()!;
@@ -113,6 +110,24 @@ do
     else if (opcao == 4)
     {
         Console.WriteLine("Escolheu 4 - Por categoria");
+
+        foreach (string itemCategoria in categorias)
+        {
+            double totalCategoria = 0;
+
+            foreach (var lancamento in carteira.Lancamentos)
+            {
+                if (lancamento.Categoria == itemCategoria && lancamento.Tipo.ToLower() == "despesa")
+                {
+                    totalCategoria += lancamento.Valor;
+                }
+            }
+
+            if (totalCategoria > 0)
+            {
+                Console.WriteLine($"{itemCategoria}: R$ {totalCategoria:F2}");
+            }
+        }
     }
     else if (opcao == 5)
     {
