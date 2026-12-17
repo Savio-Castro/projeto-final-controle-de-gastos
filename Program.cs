@@ -6,13 +6,13 @@ do
     Console.WriteLine("====== CONTROLE DE GASTOS ======");
     Console.WriteLine("1 - Novo lançamento | 2 - Listar | 3 - Saldo | 4 - Por categoria | 5 - Editar | 6 - Remover | 0 - Sair");
     Console.Write("Escolha uma opção válida:");
-   
+
     if (!int.TryParse(Console.ReadLine(), out opcao))
     {
         Console.WriteLine("Digite um número.");
         opcao = -1;
     }
-    else if(opcao == 1)
+    else if (opcao == 1)
     {
         Console.WriteLine("Escolheu 1 - Novo lançamento");
 
@@ -21,7 +21,7 @@ do
         string descricao = Console.ReadLine()!;
 
         //Campo Valor
-        double  valor;
+        double valor;
         bool valorValido;
 
         do
@@ -34,7 +34,7 @@ do
         DateTime data;
 
         Console.Write("Digite uma Data válida(dd/MM/yyyy): ");
-        while(!DateTime.TryParse(Console.ReadLine(), out data))
+        while (!DateTime.TryParse(Console.ReadLine(), out data))
         {
             Console.WriteLine("Data inválida! Digite de novo (ex: 15/12/2026)");
         }
@@ -42,8 +42,34 @@ do
         Console.WriteLine($"Data válida: {data.ToString("dd/MM/yyyy")}");
 
         // Campo Categoria
-        Console.WriteLine("Digite uma categoria: ");
-        string categoria = Console.ReadLine()!;
+        var categoria = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
+
+        int escolha = 0;
+        bool valido = false;
+
+        while (!valido)
+        {
+            for (int i = 0; i < categoria.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {categoria[i]}");
+            }
+
+            Console.Write("Selecione uma categoria: ");
+            string entrada = Console.ReadLine() ?? "";
+
+            if (int.TryParse(entrada, out escolha) && escolha >= 1 && escolha <= categoria.Count)
+            {
+                valido = true;
+            }
+            else
+            {
+                Console.WriteLine("Categoria não existe. Tente novamente");
+            }
+        }
+
+        string categoriaSelecionada = categoria[escolha - 1];
+        Console.WriteLine($"Você escolheu: {categoriaSelecionada}");
+
 
         // Campo Tipo
         Console.WriteLine("Digite um tipo: ");
@@ -54,14 +80,14 @@ do
             Descricao = descricao,
             Valor = valor,
             Data = data,
-            Categoria = categoria,
+            Categoria = categoriaSelecionada,
             Tipo = tipo,
         };
 
         carteira.Lancamentos.Add(lancamento);
         Console.WriteLine("Lançamento cadastrado! ");
-    } 
-    else if(opcao == 2)
+    }
+    else if (opcao == 2)
     {
         Console.WriteLine("Escolheu 2 - Listar");
 
@@ -78,29 +104,27 @@ do
                 Console.WriteLine($"Descricao: {item.Descricao} | Valor: {item.Valor:F2} | Data: {item.Data:dd/MM/yyyy} | Categoria: {item.Categoria} | Tipo: {item.Tipo}");
             }
         }
-        
+
     }
-    else if(opcao == 3)
+    else if (opcao == 3)
     {
         Console.WriteLine("Escolheu 3 - Saldo");
     }
-    else if(opcao == 4)
+    else if (opcao == 4)
     {
-         Console.WriteLine("Escolheu 4 - Por categoria");
+        Console.WriteLine("Escolheu 4 - Por categoria");
     }
-    else if(opcao == 5)
+    else if (opcao == 5)
     {
         Console.WriteLine("Escolheu 5 - Editar");
     }
-    else if(opcao == 6)
+    else if (opcao == 6)
     {
         Console.WriteLine("Escolheu 6 - Remover");
     }
-    else if(opcao != 0)
+    else if (opcao != 0)
     {
         Console.WriteLine("Opção inválida.");
     }
 } while (opcao != 0);
-
-
 
