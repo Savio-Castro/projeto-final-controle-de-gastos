@@ -1,4 +1,4 @@
-
+﻿
 var carteira = new Carteira();
 var categorias = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
 int opcao;
@@ -14,9 +14,10 @@ do
         Console.WriteLine("Digite um número.");
         opcao = -1;
     }
+
     else if (opcao == 1)
     {
-        Console.WriteLine("Escolheu 1 - Novo lançamento");
+        Console.WriteLine("\nEscolheu 1 - Novo lançamento");
 
         // BLOCO 1 — CAMPO DESCRIÇÃO
         Console.WriteLine("Digite uma descrição: ");
@@ -111,10 +112,11 @@ do
         // BLOCO 7 — ADICIONAR À CARTEIRA
         carteira.Lancamentos.Add(lancamento);
         Console.WriteLine("Lançamento cadastrado!");
+        Console.WriteLine();
     }
     else if (opcao == 2)
     {
-        Console.WriteLine("Escolheu 2 - Listar");
+        Console.WriteLine("\nEscolheu 2 - Listar");
 
         // BLOCO 8 — VERIFICAR LANÇAMENTOS
         if (carteira.Lancamentos.Count == 0)
@@ -131,6 +133,7 @@ do
                 Console.WriteLine($"Descricao: {item.Descricao} | Valor: {item.Valor:F2} | Data: {item.Data:dd/MM/yyyy} | Categoria: {item.Categoria} | Tipo: {item.Tipo}");
             }
         }
+        Console.WriteLine();
     }
     else if (opcao == 3)
     {
@@ -138,12 +141,13 @@ do
         // Chama o método Saldo da classe Carteira.
         // F2 exibe duas casas decimais.
 
-        Console.WriteLine($"Saldo atual: R$ {carteira.Saldo():F2}");
+        Console.WriteLine($"\nSaldo atual: R$ {carteira.Saldo():F2}");
+        Console.WriteLine();
     }
     else if (opcao == 4)
     {
         // BLOCO 11 — RESUMO POR CATEGORIA
-        Console.WriteLine("Escolheu 4 - Por categoria");
+        Console.WriteLine("\nEscolheu 4 - Por categoria");
 
         foreach (string itemCategoria in categorias)
         {
@@ -162,31 +166,32 @@ do
                 Console.WriteLine($"{itemCategoria}: R$ {totalCategoria:F2}");
             }
         }
+        Console.WriteLine();
     }
 
 
     // BLOCO 12 — EDITAR
 
-    
-   else if (opcao == 5)
-    {
-        Console.WriteLine("Escolheu 5 - Editar");
 
-        
+    else if (opcao == 5)
+    {
+        Console.WriteLine("\nEscolheu 5 - Editar");
+
+
         if (carteira.Lancamentos.Count == 0)
         {
             Console.WriteLine("Nenhum lançamento para editar.");
         }
         else
         {
-          
+
             for (int i = 0; i < carteira.Lancamentos.Count; i++)
             {
                 var item = carteira.Lancamentos[i];
                 Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | R$ {item.Valor:F2}");
             }
 
-            
+
             Console.Write("Número para editar: ");
             if (int.TryParse(Console.ReadLine(), out int num) && num >= 1 && num <= carteira.Lancamentos.Count)
             {
@@ -217,14 +222,15 @@ do
                 Console.WriteLine("Número inválido.");
             }
         }
+        Console.WriteLine();
     }
 
 
-// BLOCO 13 — REMOVER 
-    
+    // BLOCO 13 — REMOVER 
+
     else if (opcao == 6)
     {
-        Console.WriteLine("Escolheu 6 - Remover");
+        Console.WriteLine("\nEscolheu 6 - Remover");
 
         if (carteira.Lancamentos.Count == 0)
         {
@@ -249,4 +255,6 @@ do
                 Console.WriteLine("Número inválido.");
             }
         }
+        Console.WriteLine();
     }
+} while (opcao != 0);
