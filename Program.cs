@@ -103,10 +103,16 @@ do
         }
 
     }
-    else if (opcao == 3)
-    {
-        Console.WriteLine("Escolheu 3 - Saldo");
-    }
+   
+else if (opcao == 3)
+{
+    // MUDEI AQUI PARA PARA EXIBIR SALDO
+    //AGORA ESTA CHAMANDO O MÉTODO SALDO DA CLASSE CARTEIRA
+    // OBS: F2 PARA VALORES C/ DUAS CASAS DECIMAIS
+
+    Console.WriteLine($"Saldo atual: R$ {carteira.Saldo():F2}");
+}
+
     else if (opcao == 4)
     {
         Console.WriteLine("Escolheu 4 - Por categoria");
