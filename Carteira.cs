@@ -10,11 +10,13 @@ class Carteira
         // PROCURA NA LISTA E FAZ O CALCULO DO SALDO
         foreach (var lancamento in Lancamentos)
         {
-            if (lancamento.Tipo.ToLower() == "receita")
+            string tipo = lancamento.Tipo?.Trim().ToLower() ?? "";
+
+            if (tipo == "receita")
             {
                 total += lancamento.Valor;
             }
-            else if (lancamento.Tipo.ToLower() == "despesa")
+            else if (tipo == "despesa")
             {
                 total -= lancamento.Valor;
             }
