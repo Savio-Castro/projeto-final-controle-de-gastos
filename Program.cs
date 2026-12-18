@@ -1,4 +1,5 @@
-﻿var carteira = new Carteira();
+
+var carteira = new Carteira();
 var categorias = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
 int opcao;
 
@@ -17,11 +18,11 @@ do
     {
         Console.WriteLine("Escolheu 1 - Novo lançamento");
 
-        //Campo Descrição
+        // BLOCO 1 — CAMPO DESCRIÇÃO
         Console.WriteLine("Digite uma descrição: ");
         string descricao = Console.ReadLine()!;
 
-        //Campo Valor
+        // BLOCO 2 — CAMPO VALOR
         double valor;
         bool valorValido;
 
@@ -31,7 +32,7 @@ do
             valorValido = double.TryParse(Console.ReadLine(), out valor) && valor > 0;
         } while (!valorValido);
 
-        //Campo Data
+        // BLOCO 3 — CAMPO DATA
         DateTime data;
 
         Console.Write("Digite uma Data válida(dd/MM/yyyy): ");
@@ -42,7 +43,7 @@ do
 
         Console.WriteLine($"Data válida: {data.ToString("dd/MM/yyyy")}");
 
-       // Campo Categoria
+        // BLOCO 4 — CAMPO CATEGORIA
         int escolha = 0;
         bool valido = false;
 
@@ -68,10 +69,36 @@ do
 
         string categoriaSelecionada = categorias[escolha - 1];
         Console.WriteLine($"Você escolheu: {categoriaSelecionada}");
-        // Campo Tipo
-        Console.WriteLine("Digite um tipo: ");
-        string tipo = Console.ReadLine()!;
 
+        // BLOCO 5 — CAMPO TIPO
+        // Permite escolher somente Receita ou Despesa.
+
+        string tipo = "";
+
+        while (tipo != "receita" && tipo != "despesa")
+        {
+            Console.WriteLine("Digite o tipo:");
+            Console.WriteLine("1 - Receita");
+            Console.WriteLine("2 - Despesa");
+            Console.Write("Escolha: ");
+
+            string entradaTipo = Console.ReadLine() ?? "";
+
+            if (entradaTipo == "1")
+            {
+                tipo = "receita";
+            }
+            else if (entradaTipo == "2")
+            {
+                tipo = "despesa";
+            }
+            else
+            {
+                Console.WriteLine("Opção inválida. Tente novamente.");
+            }
+        }
+
+        // BLOCO 6 — CRIAR LANÇAMENTO
         var lancamento = new Lancamento
         {
             Descricao = descricao,
@@ -81,19 +108,22 @@ do
             Tipo = tipo,
         };
 
+        // BLOCO 7 — ADICIONAR À CARTEIRA
         carteira.Lancamentos.Add(lancamento);
-        Console.WriteLine("Lançamento cadastrado! ");
+        Console.WriteLine("Lançamento cadastrado!");
     }
     else if (opcao == 2)
     {
         Console.WriteLine("Escolheu 2 - Listar");
 
+        // BLOCO 1 — VERIFICAR LANÇAMENTOS
         if (carteira.Lancamentos.Count == 0)
         {
             Console.WriteLine("Nenhum Lançamento criado ainda.");
         }
         else
         {
+            // BLOCO 2 — EXIBIR LANÇAMENTOS
             Console.WriteLine("=== Lançamento(s) Cadastrado(s) ===");
 
             foreach (Lancamento item in carteira.Lancamentos)
@@ -101,20 +131,18 @@ do
                 Console.WriteLine($"Descricao: {item.Descricao} | Valor: {item.Valor:F2} | Data: {item.Data:dd/MM/yyyy} | Categoria: {item.Categoria} | Tipo: {item.Tipo}");
             }
         }
-
     }
-   
-else if (opcao == 3)
-{
-    // MUDEI AQUI PARA PARA EXIBIR SALDO
-    //AGORA ESTA CHAMANDO O MÉTODO SALDO DA CLASSE CARTEIRA
-    // OBS: F2 PARA VALORES C/ DUAS CASAS DECIMAIS
+    else if (opcao == 3)
+    {
+        // BLOCO — EXIBIR SALDO
+        // Chama o método Saldo da classe Carteira.
+        // F2 exibe duas casas decimais.
 
-    Console.WriteLine($"Saldo atual: R$ {carteira.Saldo():F2}");
-}
-
+        Console.WriteLine($"Saldo atual: R$ {carteira.Saldo():F2}");
+    }
     else if (opcao == 4)
     {
+        // BLOCO — RESUMO POR CATEGORIA
         Console.WriteLine("Escolheu 4 - Por categoria");
 
         foreach (string itemCategoria in categorias)
@@ -147,5 +175,5 @@ else if (opcao == 3)
     {
         Console.WriteLine("Opção inválida.");
     }
-} while (opcao != 0);
 
+} while (opcao != 0);
