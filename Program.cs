@@ -116,14 +116,14 @@ do
     {
         Console.WriteLine("Escolheu 2 - Listar");
 
-        // BLOCO 1 — VERIFICAR LANÇAMENTOS
+        // BLOCO 8 — VERIFICAR LANÇAMENTOS
         if (carteira.Lancamentos.Count == 0)
         {
             Console.WriteLine("Nenhum Lançamento criado ainda.");
         }
         else
         {
-            // BLOCO 2 — EXIBIR LANÇAMENTOS
+            // BLOCO 9 — EXIBIR LANÇAMENTOS
             Console.WriteLine("=== Lançamento(s) Cadastrado(s) ===");
 
             foreach (Lancamento item in carteira.Lancamentos)
@@ -134,7 +134,7 @@ do
     }
     else if (opcao == 3)
     {
-        // BLOCO — EXIBIR SALDO
+        // BLOCO 10 — EXIBIR SALDO
         // Chama o método Saldo da classe Carteira.
         // F2 exibe duas casas decimais.
 
@@ -142,7 +142,7 @@ do
     }
     else if (opcao == 4)
     {
-        // BLOCO — RESUMO POR CATEGORIA
+        // BLOCO 11 — RESUMO POR CATEGORIA
         Console.WriteLine("Escolheu 4 - Por categoria");
 
         foreach (string itemCategoria in categorias)
@@ -163,17 +163,90 @@ do
             }
         }
     }
-    else if (opcao == 5)
+
+
+    // BLOCO 12 — EDITAR
+
+    
+   else if (opcao == 5)
     {
         Console.WriteLine("Escolheu 5 - Editar");
+
+        
+        if (carteira.Lancamentos.Count == 0)
+        {
+            Console.WriteLine("Nenhum lançamento para editar.");
+        }
+        else
+        {
+          
+            for (int i = 0; i < carteira.Lancamentos.Count; i++)
+            {
+                var item = carteira.Lancamentos[i];
+                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | R$ {item.Valor:F2}");
+            }
+
+            
+            Console.Write("Número para editar: ");
+            if (int.TryParse(Console.ReadLine(), out int num) && num >= 1 && num <= carteira.Lancamentos.Count)
+            {
+
+                var alvo = carteira.Lancamentos[num - 1];
+
+                // EDITA A DESCRIÇÃO ATUAL (ENTER MANTÉM)
+                Console.Write($"Nova descrição ({alvo.Descricao}): ");
+                string novaDesc = Console.ReadLine() ?? "";
+                if (!string.IsNullOrWhiteSpace(novaDesc))
+                    alvo.Descricao = novaDesc.Trim();
+
+                // EDITA VALOR (ENTEM MANTÉM)
+                Console.Write($"Novo valor ({alvo.Valor:F2}): ");
+                string novoValorTexto = Console.ReadLine() ?? "";
+                if (!string.IsNullOrWhiteSpace(novoValorTexto))
+                {
+                    if (double.TryParse(novoValorTexto, out double novoValor) && novoValor > 0)
+                        alvo.Valor = novoValor;
+                    else
+                        Console.WriteLine("Valor inválido; mantido o anterior.");
+                }
+
+                Console.WriteLine("Lançamento atualizado!");
+            }
+            else
+            {
+                Console.WriteLine("Número inválido.");
+            }
+        }
     }
+
+
+// BLOCO 13 — REMOVER 
+    
     else if (opcao == 6)
     {
         Console.WriteLine("Escolheu 6 - Remover");
-    }
-    else if (opcao != 0)
-    {
-        Console.WriteLine("Opção inválida.");
-    }
 
-} while (opcao != 0);
+        if (carteira.Lancamentos.Count == 0)
+        {
+            Console.WriteLine("Nenhum lançamento para remover.");
+        }
+        else
+        {
+            for (int i = 0; i < carteira.Lancamentos.Count; i++)
+            {
+                var item = carteira.Lancamentos[i];
+                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | R$ {item.Valor:F2}");
+            }
+
+            Console.Write("Número para remover: ");
+            if (int.TryParse(Console.ReadLine(), out int num) && num >= 1 && num <= carteira.Lancamentos.Count)
+            {
+                carteira.Lancamentos.RemoveAt(num - 1);
+                Console.WriteLine("Lançamento removido!");
+            }
+            else
+            {
+                Console.WriteLine("Número inválido.");
+            }
+        }
+    }
