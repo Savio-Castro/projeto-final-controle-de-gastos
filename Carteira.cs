@@ -1,9 +1,8 @@
 class Carteira
 {
-    public List<Lancamento> Lancamentos {get; set; } = new List<Lancamento>();
-}
+    public List<Lancamento> Lancamentos { get; set; } = new List<Lancamento>();
 
-// CALCULO DO SALDO (RECEITAS MENOS DESPESAS)
+    // CALCULO DO SALDO (RECEITAS MENOS DESPESAS)
     public double Saldo()
     {
         double total = 0;
