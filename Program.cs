@@ -20,8 +20,18 @@ do
         Console.WriteLine("\nEscolheu 1 - Novo lançamento");
 
         // BLOCO 1 — CAMPO DESCRIÇÃO
-        Console.WriteLine("Digite uma descrição: ");
-        string descricao = Console.ReadLine()!;
+        string descricao;
+        do
+        {
+            Console.WriteLine("Digite uma descrição: ");
+            descricao = (Console.ReadLine() ?? "").Trim();
+
+
+            if (string.IsNullOrWhiteSpace(descricao))
+            {
+                Console.WriteLine("A descrição não pode ficar vazia. Tente novamente.");
+            }
+        } while (string.IsNullOrWhiteSpace(descricao));
 
         // BLOCO 2 — CAMPO VALOR
         double valor;
@@ -255,6 +265,11 @@ do
                 Console.WriteLine("Número inválido.");
             }
         }
+        Console.WriteLine();
+    }
+    else
+    {
+        Console.WriteLine("Opção inválida. Escolha um número entre 0 e 6.");
         Console.WriteLine();
     }
 } while (opcao != 0);
