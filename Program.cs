@@ -1,4 +1,6 @@
 ﻿
+using System.Data;
+
 var carteira = new Carteira();
 var categorias = new List<string> { "Alimentação", "Transporte", "Lazer", "Moradia", "Salário", "Outros" };
 int opcao;
@@ -159,6 +161,8 @@ do
         // BLOCO 11 — RESUMO POR CATEGORIA
         Console.WriteLine("\nEscolheu 4 - Por categoria");
 
+        bool encontrouDespesa = false;
+
         foreach (string itemCategoria in categorias)
         {
             double totalCategoria = 0;
@@ -174,9 +178,11 @@ do
             if (totalCategoria > 0)
             {
                 Console.WriteLine($"{itemCategoria}: R$ {totalCategoria:F2}");
+                encontrouDespesa = true;
             }
         }
-        Console.WriteLine();
+         if (!encontrouDespesa) Console.WriteLine("Nenhuma despesa cadastrada.");
+            Console.WriteLine();
     }
 
 
@@ -198,7 +204,7 @@ do
             for (int i = 0; i < carteira.Lancamentos.Count; i++)
             {
                 var item = carteira.Lancamentos[i];
-                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | R$ {item.Valor:F2}");
+                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | {item.Categoria} | {item.Tipo} | R$ {item.Valor:F2}");
             }
 
 
@@ -223,6 +229,47 @@ do
                         alvo.Valor = novoValor;
                     else
                         Console.WriteLine("Valor inválido; mantido o anterior.");
+                }
+
+                // EDITA DATA(ENTER MANTÉM)
+                Console.Write($"Nova data ({alvo.Data:dd/MM/yyyy}): ");
+                string novaDataTexto = Console.ReadLine() ?? "";
+                if (!string.IsNullOrWhiteSpace(novaDataTexto))
+                {
+                    if (DateTime.TryParseExact(novaDataTexto, "dd/MM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime novaData))
+                        alvo.Data = novaData;
+                    else
+                        Console.WriteLine("Data inválida; mantida a anterior.");
+                }
+
+               // EDITA CATEGORIA (ENTER MANTÉM)
+                Console.WriteLine($"Categoria atual: {alvo.Categoria}");
+                for (int i = 0; i < categorias.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {categorias[i]}");
+                }
+                Console.Write("Nova categoria (Enter mantém): ");
+                string novaCategoriaTexto = (Console.ReadLine() ?? "").Trim();
+                if (!string.IsNullOrWhiteSpace(novaCategoriaTexto))
+                {
+                    if (int.TryParse(novaCategoriaTexto, out int catNum) && catNum >= 1 && catNum <= categorias.Count)
+                        alvo.Categoria = categorias[catNum - 1];
+                    else
+                        Console.WriteLine("Categoria inválida; mantida a anterior.");
+                }
+
+                // EDITA TIPO (ENTER MANTÉM)
+                Console.WriteLine($"Tipo atual: {alvo.Tipo} (1 - receita | 2 - despesa)");
+                Console.Write("Novo tipo (Enter mantém): ");
+                string novoTipoTexto = (Console.ReadLine() ?? "").Trim();
+                if (!string.IsNullOrWhiteSpace(novoTipoTexto))
+                {
+                    if (novoTipoTexto == "1")
+                        alvo.Tipo = "receita";
+                    else if (novoTipoTexto == "2")
+                        alvo.Tipo = "despesa";
+                    else
+                        Console.WriteLine("Tipo inválido; mantido o anterior.");
                 }
 
                 Console.WriteLine("Lançamento atualizado!");
@@ -251,7 +298,7 @@ do
             for (int i = 0; i < carteira.Lancamentos.Count; i++)
             {
                 var item = carteira.Lancamentos[i];
-                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | R$ {item.Valor:F2}");
+                Console.WriteLine($"{i + 1}. {item.Data:dd/MM/yyyy} | {item.Descricao} | {item.Categoria} | {item.Tipo} | R$ {item.Valor:F2}");
             }
 
             Console.Write("Número para remover: ");
